@@ -1,6 +1,6 @@
 # Setup
 
-Der erste Meilenstein ist eine startbare Vue-Oberfläche. Die Prozess-Demo nutzt feste Beispieldaten. MCP, Modellzugriff und Camunda werden in den Integrationsschritten angebunden. [Prototyp-Plan](README.md#reihenfolge-für-den-prototyp)
+Der erste Meilenstein ist eine startbare Vue-Oberfläche. Die Prozess-Demo nutzt feste Beispieldaten. MCP, Modellzugriff und Camunda werden in den Integrationsschritten angebunden. [Frontend-Umsetzungsplan](docs/frontend/umsetzungsplan.md)
 
 ## Entwicklungsumgebung
 
@@ -8,7 +8,7 @@ Der erste Meilenstein ist eine startbare Vue-Oberfläche. Die Prozess-Demo nutzt
 |---|---|
 | Git | Repository auschecken und Änderungen versionieren. |
 | Node.js und npm | Für das Vue-Grundgerüst eignet sich Node.js 24 LTS ab 24.12 mit dem mitgelieferten npm. [Vue Quick Start](https://vuejs.org/guide/quick-start.html) · [Node.js-Releases](https://nodejs.org/en/about/previous-releases) |
-| Browser | Oberfläche und später die eingebettete MCP-View lokal prüfen. Die Zielbrowser sind Teil der Frontend-Entscheidung. [Frontend-Entscheidungsbaum](docs/frontend/entscheidungsbaum.md#aktuelle-frontier) |
+| Chrome und Edge am Desktop | Die Oberfläche manuell mit Maus und Tastatur prüfen. Die Browser dienen später auch zur Prüfung der eingebetteten MCP-View. [Frontend-Entscheidung D4](docs/frontend/entscheidungsbaum.md#entscheidungsbaum) |
 
 ```sh
 git --version
@@ -18,20 +18,34 @@ npm --version
 
 ### Vue-Grundgerüst
 
-Wenn die Entscheidung auf Vue mit Vite fällt, das Grundgerüst mit `create-vue` erzeugen und TypeScript auswählen. Der Aufruf fragt nach einem Projektordner. [Vue Quick Start](https://vuejs.org/guide/quick-start.html) · [Architektur-Entscheidungsbaum](docs/architektur/entscheidungsbaum.md#aktuelle-frontier)
+Für den lokalen Prototyp Vue mit Vite einsetzen. Den folgenden Aufruf im Hauptrepository ausführen. Als Projektordner `frontend` angeben und TypeScript, Vue Router, Pinia und Vitest auswählen. Bei der End-to-End-Option „No“ wählen. [Vue Quick Start](https://vuejs.org/guide/quick-start.html) · [Frontend-Umsetzungsplan](docs/frontend/umsetzungsplan.md#1-vue-grundgerüst)
 
 ```sh
 npm create vue@latest
 ```
 
-Im erzeugten App-Verzeichnis die Abhängigkeiten installieren und den Entwicklungsserver starten.
+Beim ersten Einrichten die Abhängigkeiten installieren und den Entwicklungsserver starten.
 
 ```sh
+cd frontend
 npm install
 npm run dev
 ```
 
-`npm run build` prüft den Produktionsbuild. Für die Typprüfung das im Projekt definierte `type-check`-Skript mit `vue-tsc` verwenden. Sobald ein `package-lock.json` vorliegt, installiert `npm ci` die festgeschriebenen Abhängigkeiten in einem bestehenden Checkout. [Vue Quick Start](https://vuejs.org/guide/quick-start.html) · [vue-tsc](https://github.com/vuejs/language-tools/blob/master/packages/tsc/README.md) · [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/)
+Sobald ein `package-lock.json` vorliegt, im Verzeichnis `frontend` mit `npm ci` installieren. [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/)
+
+### Lokale Prüfungen
+
+Im Verzeichnis `frontend` die Typprüfung und den Produktionsbuild ausführen. [Vue TypeScript](https://vuejs.org/guide/typescript/overview.html)
+
+```sh
+npm run type-check
+npm run build
+```
+
+Sobald Logik- und Komponententests vorhanden sind, mit `npm run test:unit -- --run` einen einzelnen Vitest-Lauf starten. [Vitest CLI](https://vitest.dev/guide/cli.html)
+
+Zur manuellen Abnahme mit `npm run dev` starten und die ausgegebene Adresse in Chrome und Edge öffnen. Den sichtbaren Seitenbereich in den Entwicklertools im Gerätetyp „Desktop“ auf 1440 × 900, 1024 × 768 und 390 × 844 CSS-Pixel setzen. Die Schritte mit Maus und Tastatur prüfen und das Ergebnis je Größe und Browser festhalten. [Manueller Prüfablauf](docs/frontend/umsetzungsplan.md#tests-und-manuelle-browserabnahme) · [Chrome DevTools](https://developer.chrome.com/docs/devtools/device-mode/) · [Edge DevTools](https://learn.microsoft.com/en-us/microsoft-edge/devtools/device-mode/)
 
 ## Erste MCP-App
 

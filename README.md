@@ -8,15 +8,16 @@ Planungsstand vom 1. Dezember 2026. Das Repository enthält die Produktplanung f
 |---|---|---|
 | [Setup.md](Setup.md) | Entwicklungsumgebung, MCP-SDKs, Skills und Testserver | Vorbereitung der Umsetzung |
 | [Frontend-Entscheidungsbaum](docs/frontend/entscheidungsbaum.md) | Arbeitsfläche, Chat, App-Platzierung und Bedienung | Sichtbarer Teil von D1, D12, D13, D24 |
+| [Frontend-Umsetzungsplan](docs/frontend/umsetzungsplan.md) | Vue-Grundgerüst, Modulgrenzen, Arbeitspakete und Abnahme | Umsetzung der Frontend-Entscheidungen |
 | [Design-Prompt](docs/frontend/prompts/layout-design.md) | Zwei bis vier vergleichbare Entwürfe für die App-Anordnung | Ergänzung zur Frontend-Planung |
 | [Architektur-Entscheidungsbaum](docs/architektur/entscheidungsbaum.md) | Zusammenstellungen, Sessions, Speicherung und Zuschnitt von Frontend und Backend | D2–D5, D8, D14–D16 |
 | [MCP-Entscheidungsbaum](docs/mcp-integration/entscheidungsbaum.md) | Server, App-Host, Kontextübergabe, Creator und Camunda-Anbindung | D6, D7, D9–D11, D17–D23 |
 
 Die ursprünglichen Kennungen in der rechten Spalte beziehen sich auf Commit `d0df8cc`. Die Kennungen in den einzelnen Entscheidungsbäumen gelten jeweils für das betreffende Dokument. Jeder Baum beginnt mit den Fragen, die in seiner nächsten Gesprächsrunde anstehen.
 
-## Nächste Planungsrunde
+## Nächste Schritte
 
-1. Die offenen Bedien- und Testfragen auf Grundlage von Variante A klären. [Frontend-Entscheidungsbaum](docs/frontend/entscheidungsbaum.md#aktuelle-frontier)
+1. Mit dem Vue-Grundgerüst beginnen. Variante A und die Bedien- und Testfragen für den ersten Prototyp sind beschlossen. [Frontend-Umsetzungsplan](docs/frontend/umsetzungsplan.md#1-vue-grundgerüst)
 2. Den Ablauf mit der Prozess-Demo im Browser nachstellen und die Folgen für App-Zustand und App-Zuordnung prüfen. [Architektur](docs/architektur/entscheidungsbaum.md#aktuelle-frontier) · [MCP-Integration](docs/mcp-integration/entscheidungsbaum.md#aktuelle-frontier)
 
 Für die erste Layoutprobe genügen fiktive Prozessdaten. Parallel lassen sich die Einbettung von Camunda Cockpit, die Anmeldung mit Keycloak und der Zugriff auf den Log-Server prüfen. Sobald die Anbindung steht, kann derselbe Ablauf mit einer echten Prozessinstanz durchgespielt werden.
@@ -40,7 +41,7 @@ Ein **Creator** soll den App-Katalog erweitern. Eine MCP-App könnte zum Beispie
 | **Zusammenstellung** | Vorlage für einen wiederverwendbaren Arbeitsbereich. |
 | **Session** | Ein Arbeitsstand mit eigenem Chatverlauf. |
 | **App im Katalog** | Eine bekannte Anwendung. Der vorgeschlagene Entwurf gibt ihr eine stabile App-ID. |
-| **Platzierung** | Ein konkretes Vorkommen einer App im Raster. Vorgeschlagen sind eine eigene Platzierungs-ID sowie Spalte, Zeile, Breite und Höhe. |
+| **Platzierung** | Ein konkretes Vorkommen einer App in einer Session. Variante A zeigt sie als Tab oder auf einer Seite des Splits. |
 | **MCP-Verbindung** | Eine zentral gepflegte Serverkonfiguration, die mehreren Zusammenstellungen zur Verfügung stehen kann. |
 
 Zusammenstellungen geben wiederkehrenden Aufgaben einen gemeinsamen Ausgangspunkt. Einzelne Prozessanalysen behalten dabei ihren Arbeitsstand. Regeln zum Anlegen, Ändern und Speichern stehen bei der [Architektur](docs/architektur/entscheidungsbaum.md#entscheidungsbaum).
@@ -89,7 +90,7 @@ Die App zum Starten von Prozessen und der Creator bauen auf diesem Ablauf auf. I
 
 | Bereich | Vorschlag |
 |---|---|
-| Frontend | Vue 3, TypeScript und Vite über `create-vue`. Vue Router für direkt aufrufbare Sessions. Pinia für gemeinsam verwendeten Zustand, sobald etwa Sidebar, Raster und Chat dieselbe Session verwenden. |
+| Frontend | Vue 3, TypeScript und Vite über `create-vue`. Vue Router für direkt aufrufbare Sessions. Pinia für den Zustand, den Sidebar, App-Bereich und Chat innerhalb einer Session teilen. |
 | Build | Vite für Entwicklung und Build. `cross-env` für npm-Skripte, die unter Windows und Unix Umgebungsvariablen setzen müssen. `vite-plugin-singlefile` für einen separaten HTML-Build einer MCP-App oder Offline-Demo prüfen. |
 | Layout | Variante A liefert die Anordnung für App-Bereich, Tabs und Chat. Die Vue-Anwendung prüft die verfügbaren Maße für den Split und verwaltet den App-Fokus in der aktiven Session. |
 | Chat-Oberfläche | `UChatPrompt` und `UChatMessages` aus Nuxt UI sind Kandidaten für Eingabe und Verlauf in einer Vite-Anwendung. `@ai-sdk/vue` kann Zustand, Nachrichtenübertragung und gestreamte Antworten handhaben. |
@@ -104,9 +105,9 @@ Die Trennung zwischen Layout und App-Renderer erlaubt, dieselbe Arbeitsfläche e
 | Ebene | Konkreter Prüfablauf |
 |---|---|
 | Start, Build und Typen | Das Vue-Grundgerüst startet. Der Produktionsbuild und die TypeScript-Prüfung laufen erfolgreich. |
-| Vitest | Mit derselben Vorlage zwei Sessions erzeugen. Eine Session ändern und prüfen, dass Vorlage und zweite Session ihre Konfiguration behalten. Rastergrenzen und Kollisionen prüfen, sobald die Regeln feststehen. |
-| Vue Test Utils | Komponenteninteraktionen wie „Session umbenennen“ oder eine Platzierung per Feldauswahl prüfen. |
-| Playwright | Im Browser die Demo platzieren und eine weitere App hinzufügen, während eine große App geöffnet ist. Dabei prüfen, ob der Chat unten sichtbar bleibt und beide Apps ihre bedienbare Größe erreichen. Sobald die Speicherung verfügbar ist, nach einem Neuladen eine vorhandene Session öffnen. |
+| Vitest | Die beiden Split-Reihenfolgen, die Mindestbreite und Mindesthöhe sowie den Wechsel zu Tabs prüfen. Zwei Sessions anlegen und prüfen, dass Änderungen nur die jeweilige Session betreffen. |
+| Vue Test Utils | Komponenteninteraktionen wie „Session umbenennen“, Platzierung über „Ziel …“ und die Anzeige des Chat-Kontexts prüfen. |
+| Manuelle Browserabnahme | Den Demo-Ablauf in Chrome und Edge bei 1440 × 900, 1024 × 768 und 390 × 844 CSS-Pixeln mit Maus und Tastatur prüfen. [Prüfablauf](docs/frontend/umsetzungsplan.md#tests-und-manuelle-browserabnahme) |
 | MCP-Integration | Eine lokale Test-App im iFrame laden und `DEMO-001` auswählen. Prüfen, dass die ID im Chat-Kontext der richtigen Session ankommt. Feste Antworten halten den Test reproduzierbar. |
 | Camunda-Entwicklungsumgebung | Die tatsächliche Einbettung, die Anmeldung mit Keycloak und die Übergabe der Auswahl separat verifizieren. |
 
@@ -119,5 +120,5 @@ Die technische Machbarkeit von MCP-Apps ist Grundlage für die Grilling-Sessions
 - Bedienung ohne Ziehen. [W3C zur Alternative für Ziehbewegungen](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html)
 - Chat-Oberfläche und Chat-Zustand. [Nuxt UI für Vue](https://ui.nuxt.com/docs/getting-started/installation/vue) · [Nuxt UI Chat-Beispiel](https://ui.nuxt.com/templates/chat) · [AI SDK für Vue mit Nuxt-Beispiel](https://ai-sdk.dev/docs/getting-started/nuxt)
 - MCP-UI-Ressourcen, Host und Datenquellen. [MCP Apps Overview](https://apps.extensions.modelcontextprotocol.io/api/documents/overview.html) · [AppBridge](https://apps.extensions.modelcontextprotocol.io/api/classes/app-bridge.AppBridge.html) · [Referenz-Host](https://github.com/modelcontextprotocol/ext-apps/tree/main/examples/basic-host) · [MCP-Ressourcen](https://ts.sdk.modelcontextprotocol.io/v2/servers/resources)
-- Backend, Browsertests und Anmeldung. [Fastify mit TypeScript](https://fastify.dev/docs/latest/Reference/TypeScript/) · [Playwright Best Practices](https://playwright.dev/docs/best-practices) · [Keycloak JavaScript Adapter](https://www.keycloak.org/securing-apps/javascript-adapter) · [Einbettung mit CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors)
+- Backend und Anmeldung. [Fastify mit TypeScript](https://fastify.dev/docs/latest/Reference/TypeScript/) · [Keycloak JavaScript Adapter](https://www.keycloak.org/securing-apps/javascript-adapter) · [Einbettung mit CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors)
 - Vergleich mit Claude. [Projects](https://support.claude.com/en/articles/9517075-what-are-projects) · [Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them)

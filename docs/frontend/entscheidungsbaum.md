@@ -1,28 +1,27 @@
 # Entscheidungsbaum
 **Thema:** Frontend – Layout, Design und Bedienung
 **Fragerunde:** 12
-**Sitzungsstatus:** pausiert
+**Sitzungsstatus:** abgeschlossen
 
 Technische Grundlage für die Fragerunde. [MCP-Apps-Referenz](../mcp-integration/mcp-apps-referenz.md)
 
 ## Aktuelle Frontier
 
-- `D3` [offen]: Soll der 2er-Split automatisch aufteilen oder schon im ersten Prototyp eine verstellbare Trennlinie haben?
-- `D4` [offen]: Welche Browser und Eingabearten sollen für den ersten Prototyp unterstützt und getestet werden?
-- `D8` [offen]: Soll die Chat-Meldung für einen neu geöffneten Tab eine Aktion „Rückgängig“ anbieten?
+Keine entscheidungsreifen Fragen
 
 ## Entscheidungsbaum
 
 - `D1` [geklärt] In welcher Reihenfolge wird die bedienbare Oberfläche aufgebaut?
   - Ergebnis: Zuerst die startbare Vue-Oberfläche mit Hello World, dann die Arbeitsfläche, anschließend eine Session und danach die Sidebar mit platzierbarer Demo-App.
   - Folgefragen:
-    - `D4` [offen] Welche Browser und Eingabearten sollen für den ersten Prototyp unterstützt und getestet werden?
+    - `D4` [geklärt] Welche Browser und Eingabearten sollen für den ersten Prototyp unterstützt und getestet werden?
       - Gilt, wenn: Die Bedienung der Arbeitsfläche wird im Browser erprobt.
       - Antwortoptionen:
-        - Chrome und Edge am Desktop (Empfohlen). Maus und Tastatur bei drei Vergleichsgrößen prüfen. Die schmale Ansicht zunächst im Desktopbrowser erproben.
+        - Chrome und Edge am Desktop (Empfohlen). Maus und Tastatur bei drei Vergleichsgrößen prüfen. Die schmale Ansicht zunächst im Desktopbrowser erproben. Der Prüfaufwand bleibt auf zwei Desktopbrowser und drei Fenstergrößen begrenzt.
         - Zusätzlich Firefox. Den Ablauf mit Maus und Tastatur auch in Firefox prüfen.
         - Desktop und echte Touch-Tests. Den Desktopablauf und die schmale Ansicht auf einem Mobilgerät prüfen.
         - Freitext
+      - Ergebnis: Chrome und Edge am Desktop werden mit Maus und Tastatur bei 1440 × 900, 1024 × 768 und 390 × 844 Pixeln unterstützt und getestet. Die schmale Ansicht wird im Desktopbrowser erprobt.
     - `D5` [geklärt] Wo bleibt der Chat sichtbar?
       - Gilt, wenn: Die Arbeitsfläche umfasst App-Ansicht und Chat.
       - Ergebnis: Der Chat bleibt am unteren Rand der Arbeitsansicht sichtbar. Zu ihm gehören die Eingabe und ein lesbarer Ausschnitt des Verlaufs. Variante A sieht eine separat anpassbare Chathöhe vor.
@@ -34,23 +33,25 @@ Technische Grundlage für die Fragerunde. [MCP-Apps-Referenz](../mcp-integration
             - `D2` [entfallen] Was soll beim Ablegen einer App auf einem belegten Rasterplatz passieren?
               - Gilt, wenn: Die Arbeitsfläche verwendet belegbare Rasterplätze.
               - Grund: Variante A bietet vorübergehende Platzierungsziele für Tabs und Split.
-            - `D3` [offen] Soll der 2er-Split automatisch aufteilen oder schon im ersten Prototyp eine verstellbare Trennlinie haben?
+            - `D3` [geklärt] Soll der 2er-Split automatisch aufteilen oder schon im ersten Prototyp eine verstellbare Trennlinie haben?
               - Gilt, wenn: Variante A erlaubt zwei Apps nebeneinander.
               - Antwortoptionen:
-                - Automatische Aufteilung (Empfohlen). Der Host verteilt den verfügbaren Platz nach den Mindestmaßen beider Apps. Die Chathöhe bleibt separat anpassbar.
+                - Automatische Aufteilung (Empfohlen). Der Host verteilt den verfügbaren Platz nach den Mindestmaßen beider Apps. Die Chathöhe bleibt separat anpassbar. Das hält die Bedienung im ersten Prototyp einfach.
                 - Verstellbare Trennlinie. Die Person kann die Breite beider Apps per Maus und Tastatur innerhalb ihrer Mindestmaße ändern.
                 - Freitext
+              - Ergebnis: Der Host verteilt den verfügbaren Platz automatisch nach den Mindestmaßen beider Apps. Die Chathöhe bleibt separat anpassbar.
     - `D7` [geklärt] Welches Zielbild gilt für das Öffnen einer App aus dem Chat?
       - Gilt, wenn: Die Session enthält Chat und platzierbare Apps.
       - Ergebnis: „Ich möchte eine Camunda-Prozessinstanz auswählen“ soll die passende verfügbare App in der aktiven Session öffnen oder wieder in den Vordergrund holen. Die Instanzauswahl geschieht in der App. Die Zuordnung verfügbarer Apps gehört zur MCP-Integration. [MCP-Entscheidungsbaum](../mcp-integration/entscheidungsbaum.md)
       - Folgefragen:
-        - `D8` [offen] Soll die Chat-Meldung für einen neu geöffneten Tab eine Aktion „Rückgängig“ anbieten?
+        - `D8` [geklärt] Soll die Chat-Meldung für einen neu geöffneten Tab eine Aktion „Rückgängig“ anbieten?
           - Gilt, wenn: Der Chat kann eine App in der Session öffnen.
           - Ausgangspunkt: Die Demo macht den Tab aktiv oder fokussiert die bereits geöffnete App. Der Chat zeigt die Aktion an. Der Split bleibt eine Option der Arbeitsfläche.
           - Antwortoptionen:
-            - Meldung und Tab-Schließen (Empfohlen). Eine kurze Meldung nennt die App. Die Person kann den Tab über die vorhandene App-Leiste schließen.
-            - Meldung mit „Rückgängig“. Bei einem neu geöffneten Tab stellt die Aktion auch die Ansicht von vorher wieder her.
+            - Meldung und Tab-Schließen (Empfohlen). Eine kurze Meldung nennt die App. Die Person kann den Tab über die vorhandene App-Leiste schließen. Dafür wird die vorhandene Bedienung genutzt.
+            - Meldung mit „Rückgängig“. Die Aktion schließt den neu geöffneten Tab und stellt die vorherige Ansicht wieder her.
             - Freitext
+          - Ergebnis: Der Chat meldet, welche App geöffnet wurde. Der neu geöffnete Tab lässt sich über die App-Leiste schließen. Eine Rückgängig-Aktion ist nicht vorgesehen.
 
 ## Fakten
 
