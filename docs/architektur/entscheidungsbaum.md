@@ -1,11 +1,10 @@
 # Entscheidungsbaum
 **Thema:** Anwendungsarchitektur – Zusammenstellungen, Sessions und Speicherung
-**Fragerunde:** 11
-**Sitzungsstatus:** pausiert
+**Fragerunde:** 12
+**Sitzungsstatus:** abgeschlossen
 
 ## Aktuelle Frontier
-- `D6` [offen]: Soll der Prototyp als Vue-Anwendung mit Vite starten oder von Beginn an ein Framework mit integriertem Backend verwenden?
-- `D7` [offen]: Ist die erste nutzbare Version ein lokales Einzelplatzwerkzeug oder ein gemeinsam genutzter Arbeitsbereich?
+Keine entscheidungsreifen Fragen
 
 ## Entscheidungsbaum
 - `D1` [geklärt] Wie sollen Chats und eine benannte Zusammenstellung zusammenhängen?
@@ -46,13 +45,29 @@
         - Name plus mindestens eine App.
         - Freitext
       - Ergebnis: Ein Name und mindestens eine App sind Pflicht.
-    - `D6` [offen] Soll der Prototyp als Vue-Anwendung mit Vite starten oder von Beginn an ein Framework mit integriertem Backend verwenden?
+    - `D6` [geklärt] Soll der Prototyp als Vue-Anwendung mit Vite starten oder von Beginn an ein Framework mit integriertem Backend verwenden?
       - Gilt, wenn: Eine wiederverwendbare Zusammenstellung und eigenständige Sessions sollen in der Vue-Anwendung umgesetzt werden.
-    - `D7` [offen] Ist die erste nutzbare Version ein lokales Einzelplatzwerkzeug oder ein gemeinsam genutzter Arbeitsbereich?
+      - Antwortoptionen:
+        - Vue mit Vite (Empfohlen): Ein schlanker Ausgangspunkt, solange ein integriertes Backend nicht vorausgesetzt wird.
+        - Framework mit integriertem Backend.
+        - Freitext
+      - Ergebnis: Vue mit Vite.
+    - `D7` [geklärt] Ist die erste nutzbare Version ein lokales Einzelplatzwerkzeug oder ein gemeinsam genutzter Arbeitsbereich?
       - Gilt, wenn: Zusammenstellungen und Sessions sollen gespeichert und erneut geöffnet werden können.
+      - Antwortoptionen:
+        - Lokales Einzelplatzwerkzeug (Empfohlen): Begrenzt den ersten Umfang, wenn gemeinsame Nutzung noch nicht erforderlich ist.
+        - Gemeinsam genutzter Arbeitsbereich.
+        - Freitext
+      - Ergebnis: Zunächst ein lokales Einzelplatzwerkzeug. Ein User-Login mit Persistierung ist für später vorgesehen.
       - Folgefragen:
-        - `D8` [gesperrt durch: D7] Ab welchem Schritt und wo sollen Zusammenstellungen, Sessions und Chatverläufe dauerhaft gespeichert werden?
+        - `D8` [geklärt] Ab welchem Schritt und wo sollen Zusammenstellungen, Sessions und Chatverläufe dauerhaft gespeichert werden?
           - Gilt, wenn: D7 ist geklärt
+          - Antwortoptionen:
+            - Ab der ersten nutzbaren Version im Browser, etwa in IndexedDB (Empfohlen): Zusammenstellungen und Sessions bleiben nach einem Neustart im selben Browser verfügbar, ohne ein Backend vorauszusetzen.
+            - Ab der ersten nutzbaren Version in einem lokalen Backend oder einer lokalen Datenbank.
+            - Dauerhafte Speicherung erst später; bis dahin gehen Daten beim Schließen verloren.
+            - Freitext
+          - Ergebnis: Zusammenstellungen, Sessions und Chatverläufe werden ab der ersten nutzbaren Version im Browser mit IndexedDB gespeichert.
 
 ## Fakten
 - `F1` [ermittelt] Für Vue gibt es einen Chat-Client im AI SDK.
@@ -61,3 +76,9 @@
 - `F2` [ermittelt] Vue stellt mit create-vue ein offizielles Vite-Setup bereit.
   - Quelle / Suchbereich: https://vuejs.org/guide/quick-start.html und https://vuejs.org/guide/scaling-up/testing.html
   - Ergebnis: TypeScript, Router, Pinia, Vitest und Playwright können direkt eingerichtet werden. Für Vue-Komponenten gibt es Vue Test Utils.
+- `F3` [ermittelt] Welchen Technologieansatz verwendet das Beispielprojekt?
+  - Quelle / Suchbereich: `C:/Users/gomanza/git/mcp_arbeitsbereich_frontend_sample1/package.json`, `vite.config.ts`, `docs/variante-a-spezifikation.md`.
+  - Ergebnis: Der implementierte Prototyp verwendet React und Vite. Die separate Spezifikation nennt Vue 3, TypeScript und Vite als Ziel-Stack. Express ist als Abhängigkeit aufgeführt; eine Backend-Integration ist dadurch nicht nachgewiesen.
+- `F4` [ermittelt] Wie verwaltet das Beispielprojekt Sessions und Chatverläufe?
+  - Quelle / Suchbereich: `C:/Users/gomanza/git/mcp_arbeitsbereich_frontend_sample1/src/components/workspace/InteractivePrototypeView.tsx`, `src/data/mockData.ts`, `src/logic/workspaceEngine.ts` und Suche im Verzeichnis `src`.
+  - Ergebnis: Sessions werden im React-Zustand gehalten und aus Beispieldaten initialisiert. Die Suche fand keine browserseitige dauerhafte Speicherung oder Netzwerkanbindung. Der Chat verwendet simulierte Antworten; ein gemeinsamer Betrieb ist nicht nachgewiesen. „In Vorlage sichern“ setzt den Änderungsstatus zurück und zeigt eine Meldung, speichert aber keine Vorlage.
