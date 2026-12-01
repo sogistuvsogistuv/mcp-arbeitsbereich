@@ -112,6 +112,8 @@ Die Trennung zwischen Layout und App-Renderer erlaubt, dieselbe Arbeitsfläche e
 
 ## Quellen aus der bisherigen Recherche
 
+Die technische Machbarkeit von MCP-Apps ist Grundlage für die Grilling-Sessions. [MCP-Apps-Referenz](docs/mcp-integration/mcp-apps-referenz.md)
+
 - Vue-Grundgerüst und Testempfehlungen. [Vue Quick Start](https://vuejs.org/guide/quick-start.html) · [Vue Testing](https://vuejs.org/guide/scaling-up/testing.html)
 - Build und plattformübergreifende npm-Skripte. [Vite](https://vite.dev/guide/build) · [cross-env](https://github.com/kentcdodds/cross-env/blob/main/README.md) · [vite-plugin-singlefile](https://github.com/richardtallent/vite-plugin-singlefile)
 - GridStack und Bedienung ohne Ziehen. [GridStack Vue-Wrapper](https://github.com/gridstack/gridstack.js/tree/master/vue) · [W3C zur Alternative für Ziehbewegungen](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html)

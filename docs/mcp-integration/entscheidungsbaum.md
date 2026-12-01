@@ -3,6 +3,8 @@
 **Fragerunde:** 11
 **Sitzungsstatus:** pausiert
 
+Technische Grundlage für die nächste Grilling-Runde. [MCP-Apps-Referenz](mcp-apps-referenz.md)
+
 ## Aktuelle Frontier
 - `D4` [offen]: Welche Zusatzangaben zur URL sind beim Anlegen eines MCP-Servers Pflicht?
 - `D6` [offen]: Welche Änderungen an einer zentralen MCP-Verbindung sollen für bereits bestehende Sessions gelten?
