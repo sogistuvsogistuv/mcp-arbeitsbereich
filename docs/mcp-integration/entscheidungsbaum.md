@@ -9,6 +9,7 @@
 - `D8` [offen]: Welche Prozessinstanz gilt im Chat als Kontext, wenn mehrere Kacheln eine Auswahl melden oder eine Auswahl aufgehoben wird?
 - `D11` [offen]: Soll das Platzieren einer MCP-App nur ihre Oberfläche laden oder bereits das zugehörige MCP-Tool ausführen?
 - `D12` [offen]: Soll der Creator vorhandene Oberflächen katalogisieren oder auch MCP-App-Hüllen für diese Oberflächen erzeugen?
+- `D13` [offen]: Wie ordnet der Host eine im Chat erkannte Absicht einer verfügbaren MCP-App zu?
 
 ## Entscheidungsbaum
 - `D1` [geklärt] Wie werden konfigurierte MCP-Server einer Zusammenstellung zugeordnet?
@@ -63,6 +64,10 @@
       - Gilt, wenn: Die MCP-Anbindung umfasst auch eine erste App, die im Raster platziert werden kann.
     - `D12` [offen] Soll der Creator vorhandene Oberflächen katalogisieren oder auch MCP-App-Hüllen für diese Oberflächen erzeugen?
       - Gilt, wenn: Ein Creator soll zusätzliche Apps für den Arbeitsbereich verfügbar machen.
+- `D13` [offen] Wie ordnet der Host eine im Chat erkannte Absicht einer verfügbaren MCP-App zu?
+  - Zielbild: Bei „Ich möchte eine Camunda-Prozessinstanz auswählen“ erkennt der Chat die gewünschte Aktion. Der Host löst sie gegen den App-Katalog der aktiven Session und ihre verfügbaren Verbindungen auf. Eine bereits geöffnete App wird wiederverwendet.
+  - Offen sind die Zuordnung im Katalog, der Umgang mit mehreren Treffern und die Rückmeldung bei fehlender Verbindung oder Berechtigung. Die Nutzerin oder der Nutzer wählt die Instanz in der App. Ihre Auswahl folgt der Kontextübergabe aus `D7`.
+  - Darstellung und Platzierung im [Frontend-Entscheidungsbaum](../frontend/entscheidungsbaum.md#entscheidungsbaum).
 
 ## Fakten
 - `F1` [ermittelt] MCP Apps können ein Tool mit einer UI-Ressource verknüpfen.
@@ -83,3 +88,9 @@
   - Quelle / Suchbereich: Bisheriger Chat und noch nicht vorliegende Schnittstelleninformationen zum Log-Server.
   - Ursache: Die konkrete Server-Schnittstelle und die Such- oder Filtermöglichkeiten für Prozessinstanzen wurden noch nicht geprüft.
   - Blockiert: `D10`
+
+## Entwicklungswerkzeuge
+
+- Für den Entwurf und die Implementierung eines MCP-Servers kommt Anthropics `mcp-builder` infrage. [Anthropic Skills](https://github.com/anthropics/skills/blob/main/skills/mcp-builder/SKILL.md)
+- Für interaktive MCP-Apps steht das `mcp-apps`-Plugin des MCP-Apps-SDKs für Claude Code bereit. `create-mcp-app` eignet sich für eine neue App, `add-app-to-server` für eine Oberfläche an einem vorhandenen MCP-Server und `convert-web-app` für eine bestehende Web-App. [MCP Apps Agent Skills](https://apps.extensions.modelcontextprotocol.io/api/documents/agent-skills.html)
+- Für eine App-View, die als einzelne HTML-Datei ausgeliefert werden soll, `vite-plugin-singlefile` prüfen. Das Plugin bindet JavaScript und CSS ein. Weitere Assets und die Einbettung im Host mit dem resultierenden Build testen. [vite-plugin-singlefile](https://github.com/richardtallent/vite-plugin-singlefile)
