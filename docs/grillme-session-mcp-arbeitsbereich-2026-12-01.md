@@ -1,0 +1,159 @@
+# Entscheidungsbaum
+**Thema:** Flexibler Vue-Arbeitsbereich für MCP-Apps und KI-Chat
+**Fragerunde:** 11
+**Sitzungsstatus:** pausiert
+
+## Aktuelle Frontier
+- `D12` [offen]: Was soll beim Ablegen einer App auf einem belegten Rasterplatz passieren?
+- `D13` [offen]: Welche Größenänderungen soll das Raster im ersten Prototyp anbieten?
+- `D14` [offen]: Soll der Prototyp als Vue-Anwendung mit Vite starten oder von Beginn an ein Framework mit integriertem Backend verwenden?
+- `D15` [offen]: Ist die erste nutzbare Version ein lokales Einzelplatzwerkzeug oder ein gemeinsam genutzter Arbeitsbereich?
+- `D17` [offen]: Soll das Platzieren einer MCP-App nur ihre Oberfläche laden oder bereits das zugehörige MCP-Tool ausführen?
+- `D18` [offen]: Welche Prozessinstanz gilt im Chat als Kontext, wenn mehrere Kacheln eine Auswahl melden oder eine Auswahl aufgehoben wird?
+- `D19` [offen]: Welche Zusatzangaben zur URL sind beim Anlegen eines MCP-Servers Pflicht?
+- `D20` [offen]: Welche Änderungen an einer zentralen MCP-Verbindung sollen für bereits bestehende Sessions gelten?
+- `D21` [offen]: Soll der Creator vorhandene Oberflächen katalogisieren oder auch MCP-App-Hüllen für diese Oberflächen erzeugen?
+- `D24` [offen]: Welche Browser und Eingabearten sollen für den ersten Prototyp unterstützt und getestet werden?
+
+## Entscheidungsbaum
+- `D1` [geklärt] Wie wird die Anwendung schrittweise aufgebaut?
+  - Antwortoptionen:
+    - Ein vollständiger Camunda-Ablauf (Empfohlen in der ersten Runde): Cockpit-Auswahl, Chat und Log-Abfrage für einen konkreten Fall.
+    - Zuerst die Arbeitsfläche: Raster, Sidebar und Session-Verwaltung mit Platzhaltern.
+    - Freitext
+  - Ergebnis: Die gewählte Reihenfolge ist Vue-Grundgerüst mit Hello World, Raster, Session mit Raster, Demo-App per Drag-and-drop, leere MCP-App und anschließend Camunda Cockpit. Die Kommunikation zwischen Host, Chat und Apps wird von Anfang an mitbedacht.
+  - Folgefragen:
+    - `D2` [geklärt] Wie sollen Chats und eine benannte Zusammenstellung zusammenhängen?
+      - Gilt, wenn: D1 ist geklärt
+      - Antwortoptionen:
+        - Ein Chat pro Session (Empfohlen in der ersten Runde).
+        - Mehrere Chats pro Session.
+        - Freitext
+      - Ergebnis: Eine Zusammenstellung ist eine wiederverwendbare Vorlage. Sie kann mehrere unabhängige Chat-Sessions erzeugen. Bestehende Sessions lassen sich öffnen und umbenennen.
+      - Folgefragen:
+        - `D3` [geklärt] Wie sollen Änderungen an einer Zusammenstellung bestehende Sessions betreffen?
+          - Gilt, wenn: Eine Vorlage erzeugt mehrere unabhängige Sessions.
+          - Antwortoptionen:
+            - Unabhängige Kopie (Empfohlen): Neue Sessions übernehmen den aktuellen Stand. Bestehende Sessions verwenden ihre eigene Kopie.
+            - Gemeinsame Vorlage: Änderungen gelten auch in bestehenden Sessions.
+            - Änderung beim Öffnen einer bestehenden Session anbieten.
+            - Freitext
+          - Ergebnis: Jede neue Session erhält eine unabhängige Kopie der Zusammenstellung.
+          - Folgefragen:
+            - `D4` [geklärt] Darf eine Session ihre eigene Zusammenstellung nach dem Start verändern?
+              - Gilt, wenn: Die Session erhält eine eigene Kopie.
+              - Antwortoptionen:
+                - Ja (Empfohlen): Die Session kann individuell angepasst werden.
+                - Nein: Die Session-Konfiguration bleibt fest.
+                - Freitext
+              - Ergebnis: Ja. App-Platzierungen, Layout und ausgewählte Verbindungen können in der einzelnen Session verändert werden.
+              - Folgefragen:
+                - `D5` [geklärt] Soll eine angepasste Session als neue Zusammenstellung gespeichert werden können?
+                  - Gilt, wenn: Eine Session-Konfiguration darf verändert werden.
+                  - Antwortoptionen:
+                    - Ja (Empfohlen): Die angepasste Konfiguration kann erneut verwendet werden.
+                    - Nein: Änderungen gelten für diese Session.
+                    - Freitext
+                  - Ergebnis: Ja. Eine angepasste Session kann als neue Zusammenstellung gespeichert und wiederverwendet werden.
+        - `D6` [geklärt] Wie werden konfigurierte MCP-Server einer Zusammenstellung zugeordnet?
+          - Gilt, wenn: Zusammenstellungen sind wiederverwendbare Vorlagen.
+          - Antwortoptionen:
+            - Auswahl pro Zusammenstellung (Empfohlen): Server werden zentral konfiguriert und passend ausgewählt.
+            - Alle Server: Jede Zusammenstellung nutzt alle konfigurierten Server.
+            - Freitext
+          - Ergebnis: MCP-Server werden zentral konfiguriert und je Zusammenstellung ausgewählt.
+          - Folgefragen:
+            - `D9` [geklärt] Sind MCP-Server beim Anlegen Pflicht oder optional?
+              - Gilt, wenn: Server können je Zusammenstellung ausgewählt werden.
+              - Antwortoptionen:
+                - Pflicht.
+                - Optional.
+                - Freitext
+              - Ergebnis: MCP-Server sind für Zusammenstellungen und Sessions optional.
+            - `D10` [geklärt] Welche Angaben gehören in die zentrale Konfiguration eines MCP-Servers?
+              - Gilt, wenn: MCP-Server werden zentral konfiguriert.
+              - Antwortoptionen:
+                - Nur eine URL.
+                - URL und Zusatzangaben wie Anzeigename oder Beschreibung.
+                - Freitext
+              - Ergebnis: Die Konfiguration enthält eine URL und Zusatzangaben wie Anzeigename oder Beschreibung.
+              - Folgefragen:
+                - `D19` [offen] Welche Zusatzangaben zur URL sind beim Anlegen eines MCP-Servers Pflicht?
+                  - Gilt, wenn: Die Serverkonfiguration enthält Zusatzangaben.
+            - `D11` [geklärt] Darf ein MCP-Server mehreren Zusammenstellungen zugeordnet werden?
+              - Gilt, wenn: Zentral konfigurierte Server werden von Zusammenstellungen ausgewählt.
+              - Antwortoptionen:
+                - In mehreren Zusammenstellungen nutzbar.
+                - Exklusiv einer Zusammenstellung zugeordnet.
+                - Freitext
+              - Ergebnis: Ein MCP-Server kann in mehreren Zusammenstellungen verwendet werden.
+              - Folgefragen:
+                - `D20` [offen] Welche Änderungen an einer zentralen MCP-Verbindung sollen für bereits bestehende Sessions gelten?
+                  - Gilt, wenn: Mehrere Zusammenstellungen oder Sessions können dieselbe zentrale Verbindung verwenden.
+        - `D7` [geklärt] Wie erhält der Chat Kenntnis von der in einer App ausgewählten Prozessinstanz?
+          - Gilt, wenn: Die Camunda-Session verwendet die gewählte Instanz zur Log-Analyse.
+          - Antwortoptionen:
+            - Automatisch (Empfohlen): Die App stellt die aktuelle Auswahl als Kontext bereit.
+            - Nach Bestätigung: Die Auswahl wird auf ausdrückliche Aktion übernommen.
+            - Freitext
+          - Ergebnis: Die aktuelle Auswahl soll automatisch als Chat-Kontext bereitstehen. Ob und wie Camunda Cockpit sie melden kann, wird bei der Integration überprüft.
+          - Folgefragen:
+            - `D18` [offen] Welche Prozessinstanz gilt im Chat als Kontext, wenn mehrere Kacheln eine Auswahl melden oder eine Auswahl aufgehoben wird?
+              - Gilt, wenn: Auswahlen gelangen automatisch in den Kontext der Session.
+            - `D22` [gesperrt durch: F6, F7] Wie soll Camunda Cockpit eingebunden werden, damit sowohl das Login als auch die Auswahl der Prozessinstanz funktionieren?
+              - Gilt, wenn: Die automatische Kontextweitergabe soll mit dem bestehenden Cockpit funktionieren.
+            - `D23` [gesperrt durch: F8] Wie soll der Chat Log-Daten für eine ausgewählte Prozessinstanz abrufen?
+              - Gilt, wenn: Der Chat verwendet eine ausgewählte Prozessinstanz zur Log-Analyse.
+        - `D8` [geklärt] Welche Angaben sind beim Anlegen einer Zusammenstellung Pflicht?
+          - Gilt, wenn: Zusammenstellungen lassen sich unabhängig von einzelnen Sessions anlegen.
+          - Antwortoptionen:
+            - Nur der Name.
+            - Name plus mindestens eine App.
+            - Freitext
+          - Ergebnis: Ein Name und mindestens eine App sind Pflicht.
+    - `D12` [offen] Was soll beim Ablegen einer App auf einem belegten Rasterplatz passieren?
+      - Gilt, wenn: Der Prototyp platziert Apps per Drag-and-drop im Raster.
+    - `D13` [offen] Welche Größenänderungen soll das Raster im ersten Prototyp anbieten?
+      - Gilt, wenn: Das Raster soll Bereiche über mehrere Felder darstellen können.
+    - `D14` [offen] Soll der Prototyp als Vue-Anwendung mit Vite starten oder von Beginn an ein Framework mit integriertem Backend verwenden?
+      - Gilt, wenn: Das Vue-Grundgerüst ist der erste Umsetzungsschritt.
+    - `D15` [offen] Ist die erste nutzbare Version ein lokales Einzelplatzwerkzeug oder ein gemeinsam genutzter Arbeitsbereich?
+      - Gilt, wenn: Der Arbeitsbereich soll als nutzbare Version über Hello World hinausgehen.
+      - Folgefragen:
+        - `D16` [gesperrt durch: D15] Ab welchem Schritt und wo sollen Zusammenstellungen, Sessions und Chatverläufe dauerhaft gespeichert werden?
+          - Gilt, wenn: D15 ist geklärt
+    - `D17` [offen] Soll das Platzieren einer MCP-App nur ihre Oberfläche laden oder bereits das zugehörige MCP-Tool ausführen?
+      - Gilt, wenn: Die erste MCP-App soll aus der Sidebar im Raster platziert werden.
+    - `D21` [offen] Soll der Creator vorhandene Oberflächen katalogisieren oder auch MCP-App-Hüllen für diese Oberflächen erzeugen?
+      - Gilt, wenn: Der Creator soll bestehende Frontend-Anwendungen verfügbar machen.
+    - `D24` [offen] Welche Browser und Eingabearten sollen für den ersten Prototyp unterstützt und getestet werden?
+      - Gilt, wenn: Drag-and-drop und später eingebettete Oberflächen sollen im Browser geprüft werden.
+
+## Fakten
+- `F1` [ermittelt] MCP Apps können ein Tool mit einer UI-Ressource verknüpfen.
+  - Quelle / Suchbereich: https://apps.extensions.modelcontextprotocol.io/api/documents/overview.html
+  - Ergebnis: Eine UI-Ressource hat eine ui://-URI. Die View kann mit dem Host kommunizieren und Modellkontext aktualisieren. Die Ressourcenreferenz ersetzt keine katalogweite App-ID.
+- `F2` [ermittelt] Für Vue gibt es einen Chat-Client im AI SDK.
+  - Quelle / Suchbereich: https://ai-sdk.dev/docs/migration-guides/migration-guide-5-0
+  - Ergebnis: `@ai-sdk/vue` stellt eine Chat-Klasse bereit. Die sichtbare Oberfläche kann separat gewählt werden.
+- `F3` [ermittelt] Vue stellt mit create-vue ein offizielles Vite-Setup bereit.
+  - Quelle / Suchbereich: https://vuejs.org/guide/quick-start.html und https://vuejs.org/guide/scaling-up/testing.html
+  - Ergebnis: TypeScript, Router, Pinia, Vitest und Playwright können direkt eingerichtet werden. Für Vue-Komponenten gibt es Vue Test Utils.
+- `F4` [ermittelt] AppBridge unterstützt die Kommunikation eines MCP-Apps-Hosts.
+  - Quelle / Suchbereich: https://apps.extensions.modelcontextprotocol.io/api/classes/app-bridge.AppBridge.html und https://github.com/modelcontextprotocol/ext-apps/tree/main/examples/basic-host
+  - Ergebnis: Der Referenz-Host zeigt die Einbettung einer View in einer Sandbox und die Vermittlung ihrer Nachrichten.
+- `F5` [ermittelt] Nuxt UI bietet Chat-Komponenten und unterstützt Vue mit Vite.
+  - Quelle / Suchbereich: https://ui.nuxt.com/docs/getting-started/installation/vue und https://ui.nuxt.com/templates/chat
+  - Ergebnis: `UChatPrompt` und `UChatMessages` sind Kandidaten für Eingabe und Verlauf in der Chat-Kachel.
+- `F6` [nicht ermittelbar] Lässt sich Camunda Cockpit in der konkreten Entwicklungsumgebung mit Keycloak-Login einbetten?
+  - Quelle / Suchbereich: Bisheriger Chat und noch ausstehender Test in der Camunda-Entwicklungsumgebung.
+  - Ursache: Keycloak ist als Login genannt. Ob die Einbettung mit der tatsächlichen Konfiguration und den Zielbrowsern funktioniert, wurde noch nicht geprüft.
+  - Blockiert: `D22`
+- `F7` [nicht ermittelbar] Kann die bestehende Cockpit-Oberfläche ihre ausgewählte Prozessinstanz an den Host übergeben?
+  - Quelle / Suchbereich: Bisheriger Chat und noch ausstehende Prüfung der Cockpit-Integration.
+  - Ursache: Es liegt noch kein geprüfter Integrationspunkt vor, über den die bestehende Oberfläche ihre Auswahl an den Host meldet.
+  - Blockiert: `D22`
+- `F8` [nicht ermittelbar] Welche MCP-Tools oder Ressourcen stellt der vorgesehene Log-Server bereit?
+  - Quelle / Suchbereich: Bisheriger Chat und noch nicht vorliegende Schnittstelleninformationen zum Log-Server.
+  - Ursache: Die konkrete Server-Schnittstelle und die Such- oder Filtermöglichkeiten für Prozessinstanzen wurden noch nicht geprüft.
+  - Blockiert: `D23`
