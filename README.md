@@ -1,58 +1,57 @@
 # MCP-Arbeitsbereich mit Vue
 
-Planungsstand vom 1. Dezember 2026. Dieses Dokument fasst den bisherigen Chat zusammen und hält den gemeinsamen Umsetzungsplan fest.
+Planungsstand vom 1. Dezember 2026. Das Repository enthält die Produktplanung für einen Vue-Arbeitsbereich mit KI-Chat und MCP-Apps. Die Umsetzung beginnt mit einer startbaren Vue-Oberfläche und führt über eine Demo zur Camunda-Anbindung.
 
-## Grilling-Sessions
+## Dokumente
 
-| Sitzung | Zuständig für | Entscheidungen aus dem bisherigen Baum |
+| Dokument | Einstieg für | Bezug zum ursprünglichen Entscheidungsbaum |
 |---|---|---|
-| [Frontend](docs/frontend/entscheidungsbaum.md) | Was man sieht und bedient: Raster, Kacheln, Sidebar, Platzierung und Browserbedienung. | Sichtbarer Teil von D1, D12, D13, D24 |
-| [Architektur](docs/architektur/entscheidungsbaum.md) | Regeln für Zusammenstellungen und Sessions, Speicherbedarf und Zuschnitt von Frontend und Backend. | D2–D5, D8, D14–D16 |
-| [MCP-Integration](docs/mcp-integration/entscheidungsbaum.md) | MCP-Server, Host-Verhalten, Kontextübergabe, Creator und Einbindung von Camunda, Keycloak und Logs. | D6, D7, D9–D11, D17–D23 |
+| [Frontend-Entscheidungsbaum](docs/frontend/entscheidungsbaum.md) | Arbeitsfläche, Chat, App-Platzierung und Bedienung | Sichtbarer Teil von D1, D12, D13, D24 |
+| [Design-Prompt](docs/frontend/prompts/layout-design.md) | Zwei bis vier vergleichbare Entwürfe für die App-Anordnung | Ergänzung zur Frontend-Planung |
+| [Architektur-Entscheidungsbaum](docs/architektur/entscheidungsbaum.md) | Zusammenstellungen, Sessions, Speicherung und Zuschnitt von Frontend und Backend | D2–D5, D8, D14–D16 |
+| [MCP-Entscheidungsbaum](docs/mcp-integration/entscheidungsbaum.md) | Server, App-Host, Kontextübergabe, Creator und Camunda-Anbindung | D6, D7, D9–D11, D17–D23 |
 
-Die Kennungen innerhalb der Sitzungsdateien gelten jeweils lokal. Der vollständige ursprüngliche Baum liegt im Commit `d0df8cc`. Die gemeinsame Reihenfolge aus D1 steht im [Prototyp-Plan](#reihenfolge-für-den-prototyp).
+Die ursprünglichen Kennungen in der rechten Spalte beziehen sich auf Commit `d0df8cc`. Die Kennungen in den einzelnen Entscheidungsbäumen gelten jeweils für das betreffende Dokument. Jeder Baum beginnt mit den Fragen, die in seiner nächsten Gesprächsrunde anstehen.
 
-Für den Vergleich von zwei bis vier Oberflächenentwürfen steht der [Design-Prompt zur App-Anordnung](docs/frontend/prompts/layout-design.md) bereit.
+## Nächste Planungsrunde
 
-Fragen mit mehreren Aspekten werden nach ihrem Ergebnis zugeordnet. Wie die MCP-Serverauswahl als Feld aussieht, gehört zum Frontend. Welche Server eine Session tatsächlich nutzen darf, gehört zur MCP-Integration. Wie die Auswahl in einer Session gespeichert wird, gehört zur Architektur.
+1. Mit dem Design-Prompt Varianten für denselben Camunda-Ablauf erzeugen. Das Ergebnis der Runde ist eine begründete Layoutwahl für den Prototyp samt einer klaren Regel dafür, was beim Öffnen einer weiteren App passieren soll. [Design-Prompt](docs/frontend/prompts/layout-design.md)
+2. Die gewählte Variante und ihre Grenzen bei den offenen Layoutfragen festhalten. Aus dem Entwurf ein Beispiel ableiten, das sich mit der Prozess-Demo im Browser nachstellen lässt. [Frontend-Entscheidungsbaum](docs/frontend/entscheidungsbaum.md#aktuelle-frontier)
+3. Die Folgen für andere Bereiche anhand des Entwurfs prüfen. Wenn ein Wechsel zwischen Apps Zustand erhalten soll, gehört der Speicherbedarf zur Architektur. Wenn der Chat eine App öffnet, gehören App-Zuordnung und Verfügbarkeit zur MCP-Integration. [Architektur](docs/architektur/entscheidungsbaum.md#aktuelle-frontier) · [MCP-Integration](docs/mcp-integration/entscheidungsbaum.md#aktuelle-frontier)
+
+Der Layoutvergleich kann mit fiktiven Prozessdaten beginnen. Parallel lassen sich die Einbettung von Camunda Cockpit, die Anmeldung mit Keycloak und der Zugriff auf den Log-Server prüfen. Sobald die Anbindung steht, kann derselbe Ablauf mit einer echten Prozessinstanz durchgespielt werden.
 
 ## Ziel und erster Anwendungsfall
 
 Der Arbeitsbereich ist eine Vue-Anwendung, in der sich ein KI-Chat, sichtbare Apps und MCP-Datenquellen für eine konkrete Aufgabe kombinieren lassen. Eine solche Zusammenstellung kann gespeichert, benannt und für mehrere unabhängige Chat-Sessions wiederverwendet werden.
 
-Im Beispiel **Camunda-Analyse** liegt Camunda Cockpit neben dem Chat. Wer dort eine Prozessinstanz auswählt, soll anschließend im Chat fragen können: „Was ist hier der Status?“ Der Chat verwendet die Auswahl automatisch als Kontext und kann zugehörige Logs über einen konfigurierten MCP-Server abrufen. Später lässt sich eine weitere App ergänzen, um Prozessinstanzen zu starten. Damit reicht der Arbeitsbereich vom Start eines Prozesses bis zur Analyse seines Verlaufs.
+Im Beispiel **Camunda-Analyse** kann die Anfrage im Chat die passende App zur Instanzauswahl öffnen. Nach der Auswahl beantwortet der Chat eine Frage wie „Was ist hier der Status?“ anhand der Prozessinstanz und kann zugehörige Logs abrufen. Der Ablauf verbindet die Anfrage, die Interaktion mit der App und die Analyse innerhalb derselben Session. [Frontend](docs/frontend/entscheidungsbaum.md#entscheidungsbaum) · [MCP-Integration](docs/mcp-integration/entscheidungsbaum.md#entscheidungsbaum)
 
-## Bedienung
+## Arbeitsfläche und App-Katalog
 
-- Der Chatbereich bleibt unten sichtbar. Eingabe und ein lesbarer Ausschnitt des Verlaufs bleiben auch bei großen Apps erreichbar.
-- Das bisherige 3×2-Raster mit mehrfeldigen Bereichen ist der Ausgangspunkt für den Layoutvergleich. Offen ist, wie eine große App bedienbar bleibt, wenn eine weitere App hinzukommt. Der [Frontend-Entscheidungsbaum](docs/frontend/entscheidungsbaum.md#vorschlag-für-den-ersten-layoutentwurf) hält einen ersten Vorschlag fest.
-- Die Sidebar enthält einen Katalog bekannter Apps. Für das Raster ist Drag-and-drop auf konkrete Plätze vorgesehen. Eine gleichwertige Aktion per Tastatur ergänzt die Bedienung.
-- Geplant ist, dass der Chat eine eindeutige App-Absicht wie „Ich möchte eine Camunda-Prozessinstanz auswählen“ erkennt und die passende, verfügbare MCP-App in der aktiven Session öffnet oder wieder in den Vordergrund holt.
-- Beim Anlegen einer **Zusammenstellung** sind ein Name und mindestens eine App Pflicht. MCP-Server können bei Bedarf ausgewählt werden.
-- Aus einer Zusammenstellung lässt sich ein **neuer Chat** starten oder eine vorhandene Session öffnen. Sessions sind eigenständig, werden gespeichert und können umbenannt werden.
-- Ein **Creator** soll zusätzliche Apps verfügbar machen. Ein Beispiel ist eine MCP-App, die eine vorhandene Oberfläche zum Starten von Camunda-Prozessinstanzen einbindet. Der genaue Umfang des Creators ist offen.
+Der unten sichtbare Chat ist eine Vorgabe für alle Entwürfe. Das 3×2-Raster ist die Vergleichsbasis für die offene Layoutfrage. [Vorschlag für den ersten Layoutentwurf](docs/frontend/entscheidungsbaum.md#vorschlag-für-den-ersten-layoutentwurf)
+
+Ein **Creator** soll den App-Katalog erweitern. Eine MCP-App könnte zum Beispiel eine vorhandene Oberfläche zum Starten von Camunda-Prozessinstanzen einbinden. Der Arbeitsbereich würde damit auch den Schritt vor der Analyse abdecken. [Offene Fragen zur MCP-Integration](docs/mcp-integration/entscheidungsbaum.md#aktuelle-frontier)
 
 ## Zusammenstellungen und Sessions
 
 | Begriff | Bedeutung |
 |---|---|
-| **Zusammenstellung** | Wiederverwendbare Vorlage mit Name, App-Platzierungen, Raster und optional ausgewählten MCP-Servern. |
-| **Session** | Eigenständiger Chatverlauf mit einer eigenen Kopie der Zusammenstellung. Er kann wieder geöffnet und umbenannt werden. |
+| **Zusammenstellung** | Vorlage für einen wiederverwendbaren Arbeitsbereich. |
+| **Session** | Ein Arbeitsstand mit eigenem Chatverlauf. |
 | **App im Katalog** | Eine bekannte Anwendung. Der vorgeschlagene Entwurf gibt ihr eine stabile App-ID. |
 | **Platzierung** | Ein konkretes Vorkommen einer App im Raster. Vorgeschlagen sind eine eigene Platzierungs-ID sowie Spalte, Zeile, Breite und Höhe. |
 | **MCP-Verbindung** | Eine zentral gepflegte Serverkonfiguration, die mehreren Zusammenstellungen zur Verfügung stehen kann. |
 
-Eine neue Session übernimmt den aktuellen Stand der Vorlage. Beispiel: Wird „Camunda-Analyse“ um eine weitere App ergänzt, sehen neu gestartete Sessions diese App. Bestehende Sessions verwenden weiterhin ihre eigene Konfiguration. Innerhalb einer Session dürfen Layout, Apps und ausgewählte Verbindungen angepasst werden. Wer die Anpassung erneut nutzen möchte, kann sie als neue Zusammenstellung speichern.
+Zusammenstellungen geben wiederkehrenden Aufgaben einen gemeinsamen Ausgangspunkt. Einzelne Prozessanalysen behalten dabei ihren Arbeitsstand. Regeln zum Anlegen, Ändern und Speichern stehen bei der [Architektur](docs/architektur/entscheidungsbaum.md#entscheidungsbaum).
 
 ## MCP-Server, MCP-Apps und Chat-Kontext
-
-MCP-Server werden zentral eingerichtet. Die Konfiguration umfasst eine URL und Zusatzangaben wie Anzeigename oder Beschreibung. Jede Zusammenstellung wählt die passenden Server aus diesem Bestand. Ein Server kann zugleich in mehreren Zusammenstellungen vorkommen. Welche Zusatzfelder Pflicht sind und wie geänderte Serverkonfigurationen bestehende Sessions betreffen, bleibt offen.
 
 Eine **MCP-Verbindung** kann Funktionen und Daten liefern, ohne ein Feld im Raster zu belegen. Ein Log-Server könnte beispielsweise eine Suchfunktion als Tool oder Daten als MCP-Ressource anbieten. Welche dieser Möglichkeiten er tatsächlich bereitstellt, wird anhand seiner Schnittstelle geprüft. Eine **MCP-App** kann zusätzlich eine interaktive Oberfläche bereitstellen.
 
 Im MCP-Apps-Protokoll verweist die Tool-Metadatenangabe `_meta.ui.resourceUri` auf eine UI-Ressource wie `ui://weather/forecast`. Für den eigenen Katalog sind davon getrennt eine stabile App-ID und eine Zuordnung zu Server und Ressourcen-URI sinnvoll. Damit kann eine Session ihre Platzierungen zuverlässig wiederherstellen.
 
-Für den Camunda-Ablauf ist automatische Kontextübergabe entschieden. Im vorgeschlagenen Aufbau erhält der Vue-Host die Auswahl aus der App und ordnet sie der jeweiligen Session zu. Das MCP-Apps-SDK unterstützt die Kommunikation zwischen View und Host. Welche Auswahl verworfen oder bevorzugt wird, wenn mehrere Felder Kontext liefern, ist noch zu entscheiden. Bei Camunda Cockpit muss geprüft werden, ob die bestehende Anwendung in der Entwicklungsumgebung eingebettet werden kann und wie sie die ausgewählte Prozessinstanz meldet. Das Login läuft laut bisherigem Chat über Keycloak.
+Die Regeln zur Serverkonfiguration, Kontextübergabe und Camunda-Einbettung stehen im [MCP-Entscheidungsbaum](docs/mcp-integration/entscheidungsbaum.md#entscheidungsbaum).
 
 ## Begriffe bei Claude und MCP
 
@@ -98,7 +97,7 @@ Die App zum Starten von Prozessen und der Creator bauen auf diesem Ablauf auf. I
 | MCP-Apps-Host | Die Vue-Anwendung kapselt das Laden und Rendern einer MCP-View und die Verarbeitung der App-Nachrichten. Das offizielle `AppBridge` und der Beispiel-Host dienen als Referenz für Kommunikation und isolierte Einbettung. |
 | Speicherung | Der erste visuelle Prototyp kann Zustand im Speicher halten. Sobald die Daten nach einem Neuladen verfügbar sein sollen, kann eine kleine Schnittstelle die Browser-Speicherung anbinden. Dauerhafte Speicherart und Einsatz als Einzelplatz- oder Teamwerkzeug sind noch offen. |
 
-Die Trennung zwischen Layout und App-Renderer erlaubt, dieselbe Arbeitsfläche erst mit einer Vue-Demo und später mit einer MCP-View zu erproben. Beim Chat führt der Host die aktive Session und ihren Kontext zusammen. Das Backend kann den Modellaufruf mit genau den MCP-Verbindungen ausführen, die der Session zugeordnet sind. Für die spätere Implementierung stehen die [MCP-Entwicklungswerkzeuge](docs/mcp-integration/entscheidungsbaum.md#entwicklungswerkzeuge) als Referenz bereit.
+Die Trennung zwischen Layout und App-Renderer erlaubt, dieselbe Arbeitsfläche erst mit einer Vue-Demo und später mit einer MCP-View zu erproben. Beim Chat führt der Host die aktive Session und ihren Kontext zusammen. Das Backend kann den Modellaufruf mit genau den MCP-Verbindungen ausführen, die der Session zugeordnet sind. [`mcp-builder` und `mcp-apps`](docs/mcp-integration/entscheidungsbaum.md#entwicklungswerkzeuge)
 
 ## Teststrategie als Vorschlag
 
