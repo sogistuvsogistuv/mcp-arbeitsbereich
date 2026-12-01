@@ -1,6 +1,18 @@
 # MCP-Arbeitsbereich mit Vue
 
-Planungsstand vom 1. Dezember 2026. Dieses Dokument fasst den bisherigen Chat zusammen. Der [Entscheidungsbaum](docs/grillme-session-mcp-arbeitsbereich-2026-12-01.md) hält fest, was entschieden ist, welche Fragen als Nächstes beantwortet werden können und welche technische Prüfung voraussetzen.
+Planungsstand vom 1. Dezember 2026. Dieses Dokument fasst den bisherigen Chat zusammen und hält den gemeinsamen Umsetzungsplan fest.
+
+## Grilling-Sessions
+
+| Sitzung | Zuständig für | Entscheidungen aus dem bisherigen Baum |
+|---|---|---|
+| [Frontend](docs/grillme-session-mcp-arbeitsbereich-2026-12-01_Frontend.md) | Was man sieht und bedient: Raster, Kacheln, Sidebar, Platzierung und Browserbedienung. | Sichtbarer Teil von D1, D12, D13, D24 |
+| [Architektur](docs/grillme-session-mcp-arbeitsbereich-2026-12-01_Architektur.md) | Regeln für Zusammenstellungen und Sessions, Speicherbedarf und Zuschnitt von Frontend und Backend. | D2–D5, D8, D14–D16 |
+| [MCP-Integration](docs/grillme-session-mcp-arbeitsbereich-2026-12-01_MCP-Integration.md) | MCP-Server, Host-Verhalten, Kontextübergabe, Creator und Einbindung von Camunda, Keycloak und Logs. | D6, D7, D9–D11, D17–D23 |
+
+Die Kennungen innerhalb der Sitzungsdateien gelten jeweils lokal. Der vollständige ursprüngliche Baum liegt im Commit `d0df8cc`. Die gemeinsame Reihenfolge aus D1 steht im [Prototyp-Plan](#reihenfolge-für-den-prototyp).
+
+Fragen mit mehreren Aspekten werden nach ihrem Ergebnis zugeordnet. Wie die MCP-Serverauswahl als Feld aussieht, gehört zum Frontend. Welche Server eine Session tatsächlich nutzen darf, gehört zur MCP-Integration. Wie die Auswahl in einer Session gespeichert wird, gehört zur Architektur.
 
 ## Ziel und erster Anwendungsfall
 
