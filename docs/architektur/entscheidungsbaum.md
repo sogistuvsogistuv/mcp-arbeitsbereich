@@ -4,7 +4,9 @@
 **Sitzungsstatus:** abgeschlossen
 
 ## Aktuelle Frontier
-Keine entscheidungsreifen Fragen
+
+- `D9` [offen] Welcher Teil des in OpenCode geführten Chatverlaufs soll auch bei einem Ausfall in IndexedDB lesbar sein?
+- **Prüfaufgabe `F5`.** Eine OpenCode-Session aus dem Vue-Arbeitsbereich anlegen, im zugeordneten Arbeitsverzeichnis nutzen und nach einem Neustart fortsetzen. [OpenCode-Abnahme](opencode-integration.md#verbindliche-abnahme-mit-opencode)
 
 ## Entscheidungsbaum
 - `D1` [geklärt] Wie sollen Chats und eine benannte Zusammenstellung zusammenhängen?
@@ -12,7 +14,7 @@ Keine entscheidungsreifen Fragen
     - Ein Chat pro Session (Empfohlen in der ersten Runde).
     - Mehrere Chats pro Session.
     - Freitext
-  - Ergebnis: Eine Zusammenstellung ist eine wiederverwendbare Vorlage. Sie kann mehrere unabhängige Chat-Sessions erzeugen. Bestehende Sessions lassen sich öffnen und umbenennen.
+  - Ergebnis: Eine Zusammenstellung ist eine wiederverwendbare Vorlage. Sie kann mehrere unabhängige Sessions erzeugen. Bestehende Sessions lassen sich öffnen und umbenennen.
   - Folgefragen:
     - `D2` [geklärt] Wie sollen Änderungen an einer Zusammenstellung bestehende Sessions betreffen?
       - Gilt, wenn: Eine Vorlage erzeugt mehrere unabhängige Sessions.
@@ -23,21 +25,21 @@ Keine entscheidungsreifen Fragen
         - Freitext
       - Ergebnis: Jede neue Session erhält eine unabhängige Kopie der Zusammenstellung.
       - Folgefragen:
-        - `D3` [geklärt] Darf eine Session ihre eigene Zusammenstellung nach dem Start verändern?
+        - `D3` [geklärt] Darf eine Session ihre Kopie der Zusammenstellung nach dem Start verändern?
           - Gilt, wenn: Die Session erhält eine eigene Kopie.
           - Antwortoptionen:
             - Ja (Empfohlen): Die Session kann individuell angepasst werden.
             - Nein: Die Session-Konfiguration bleibt fest.
             - Freitext
-          - Ergebnis: Ja. App-Platzierungen, Layout und ausgewählte Verbindungen können in der einzelnen Session verändert werden.
+          - Ergebnis: Ja. App-Platzierungen, Layout und ausgewählte MCP-Verbindungen können in der einzelnen Session verändert werden.
           - Folgefragen:
-            - `D4` [geklärt] Soll eine angepasste Session als neue Zusammenstellung gespeichert werden können?
+            - `D4` [geklärt] Soll die angepasste Konfiguration einer Session als neue Zusammenstellung gespeichert werden können?
               - Gilt, wenn: Eine Session-Konfiguration darf verändert werden.
               - Antwortoptionen:
                 - Ja (Empfohlen): Die angepasste Konfiguration kann erneut verwendet werden.
                 - Nein: Änderungen gelten für diese Session.
                 - Freitext
-              - Ergebnis: Ja. Eine angepasste Session kann als neue Zusammenstellung gespeichert und wiederverwendet werden.
+              - Ergebnis: Ja. Die angepasste Konfiguration einer Session kann als neue Zusammenstellung gespeichert und wiederverwendet werden.
     - `D5` [geklärt] Welche Angaben sind beim Anlegen einer Zusammenstellung Pflicht?
       - Gilt, wenn: Zusammenstellungen lassen sich unabhängig von einzelnen Sessions anlegen.
       - Antwortoptionen:
@@ -68,6 +70,11 @@ Keine entscheidungsreifen Fragen
             - Dauerhafte Speicherung erst später; bis dahin gehen Daten beim Schließen verloren.
             - Freitext
           - Ergebnis: Zusammenstellungen, Sessions und Chatverläufe werden ab der ersten nutzbaren Version im Browser mit IndexedDB gespeichert.
+          - Präzisierung für OpenCode. IndexedDB speichert die Session mit ihrer OpenCode-Zuordnung. OpenCode führt den maßgeblichen Chatverlauf. Der in D8 vorgesehene lokale Chatverlauf ist als Lesekopie geplant. [Session-Zuordnung](opencode-integration.md#wie-session-und-opencode-session-zusammenhängen)
+          - Folgefragen:
+            - `D9` [offen] Welcher Umfang des gespeicherten Chatverlaufs soll ohne Verbindung zu OpenCode lesbar sein?
+              - Vorschlag. Den zuletzt geladenen Verlauf je OpenCode-Session als Lesekopie in IndexedDB halten, bei Wiederverbindung neu abgleichen und bei einem Ausfall als zuletzt geladenen Stand kennzeichnen.
+              - Anforderung. Die Verbindung zu OpenCode führt über dieselbe gespeicherte Zuordnung. Eine fehlende OpenCode-Session oder ein abweichendes Arbeitsverzeichnis muss der Arbeitsbereich anzeigen. Die Oberfläche bietet erst nach einer bewussten Entscheidung eine neue Zuordnung an.
 
 ## Fakten
 - `F1` [ermittelt] Für Vue gibt es einen Chat-Client im AI SDK.
@@ -81,4 +88,7 @@ Keine entscheidungsreifen Fragen
   - Ergebnis: Der implementierte Prototyp verwendet React und Vite. Die separate Spezifikation nennt Vue 3, TypeScript und Vite als Ziel-Stack. Express ist als Abhängigkeit aufgeführt; eine Backend-Integration ist dadurch nicht nachgewiesen.
 - `F4` [ermittelt] Wie verwaltet das Beispielprojekt Sessions und Chatverläufe?
   - Quelle / Suchbereich: `C:/Users/gomanza/git/mcp_arbeitsbereich_frontend_sample1/src/components/workspace/InteractivePrototypeView.tsx`, `src/data/mockData.ts`, `src/logic/workspaceEngine.ts` und Suche im Verzeichnis `src`.
-  - Ergebnis: Sessions werden im React-Zustand gehalten und aus Beispieldaten initialisiert. Die Suche fand keine browserseitige dauerhafte Speicherung oder Netzwerkanbindung. Der Chat verwendet simulierte Antworten; ein gemeinsamer Betrieb ist nicht nachgewiesen. „In Vorlage sichern“ setzt den Änderungsstatus zurück und zeigt eine Meldung, speichert aber keine Vorlage.
+  - Ergebnis: Das React-Sample initialisiert Sessions aus Beispieldaten und hält sie im React-Zustand. Die Suche fand keine dauerhafte Browserspeicherung oder Netzwerkanbindung. Der Chat verwendet simulierte Antworten. Ein gemeinsamer Betrieb ist nicht nachgewiesen. „In Vorlage sichern“ setzt den Änderungsstatus zurück und zeigt eine Meldung, speichert aber keine Zusammenstellung.
+- `F5` [nicht ermittelbar] Bleiben Chatverlauf und Arbeitsverzeichnis im Vue-Arbeitsbereich an dieselbe OpenCode-Session gebunden?
+  - OpenCode V2 dokumentiert das Anlegen, Abfragen und Fortsetzen einer OpenCode-Session sowie das Laden des Chatverlaufs. V2.4.3 unterstützt vorgegebene Session- und Nachrichten-IDs für wiederholbare Aufrufe. [OpenCode HTTP API](https://opencode.ai/docs/api) · [Session-API in v2.4.3](https://github.com/anomalyco/opencode/blob/v2.4.3/packages/protocol/src/groups/session.ts)
+  - Der Laufzeitnachweis steht aus. Zwei Sessions mit getrennten Arbeitsverzeichnissen anlegen. Beim Wiederöffnen nach Browser- und OpenCode-Neustart dieselben IDs, Arbeitsverzeichnisse und Nachrichten prüfen. Unterbrochene Aufrufe wiederholen und prüfen, dass keine doppelten Sessions oder Nachrichten entstehen. [Verbindliche OpenCode-Abnahme](opencode-integration.md#verbindliche-abnahme-mit-opencode)
