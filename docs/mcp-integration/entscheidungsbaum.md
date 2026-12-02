@@ -10,6 +10,7 @@ Technische Grundlage für die nächste Grilling-Runde. [MCP-Apps-Referenz](mcp-a
 - `D11` [offen]: Soll das Platzieren einer MCP-App nur ihre Oberfläche laden oder bereits das zugehörige MCP-Tool ausführen?
 - `D12` [offen]: Soll der Creator vorhandene Oberflächen katalogisieren oder auch MCP-App-Hüllen für diese Oberflächen erzeugen?
 - `D13` [offen]: Wie ordnet der Host eine im Chat erkannte Absicht einer verfügbaren MCP-App zu?
+- **Prüfaufgabe `F13` [offen].** Kann der Agent über ein App-Tool in der vorhandenen Camunda-Cockpit-Ansicht eine Prozessinstanz gezielt auswählen? [Prüfablauf](../frontend/umsetzungsplan.md#offene-prüfaufgabe-zur-camunda-steuerung)
 
 ## Entscheidungsbaum
 - `D1` [geklärt] Wie werden konfigurierte MCP-Server einer Zusammenstellung zugeordnet?
@@ -144,6 +145,10 @@ Technische Grundlage für die nächste Grilling-Runde. [MCP-Apps-Referenz](mcp-a
 - `F12` [nicht ermittelbar] Funktionieren Start und Kontextübergabe einer echten MCP-View im Vue-Zielhost?
   - Quelle / Suchbereich: Quellensuche im Arbeitsbereich und [Frontend-Umsetzungsplan zum Machbarkeitsnachweis](../frontend/umsetzungsplan.md#folgepaket-mit-einer-echten-mcp-app).
   - Ursache: Der dokumentierte Nachweis im Vue-Host steht aus. Zu prüfen sind der Start aus Sidebar und Chat, die Einbettung per Sandbox-Proxy und AppBridge, die Zuordnung zur berechtigten Verbindung und die Übergabe von `DEMO-001` aus der Quellplatzierung an den nächsten Chat-Schritt derselben Session. Die React-Demo verwendet lokale Daten und Session-Zustand.
+- `F13` [nicht ermittelbar] Kann der Agent die vorhandene Cockpit-Ansicht über ein App-Tool steuern?
+  - Quelle / Suchbereich: Camunda-Entwicklungsumgebung mit Keycloak, die in dieser Umgebung verfügbaren Cockpit-Schnittstellen und der [App-Tool-Aufruf im MCP-Apps-Entwurf](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/draft/apps.mdx#app-provided-tools).
+  - Ursache: `select_instance` ist für die Skybridge-Testansicht geplant. Für die vorhandene Cockpit-Ansicht steht der Nachweis eines unterstützten Integrationspunkts für eingehende Aufrufe aus. `F4` prüft die Gegenrichtung von Cockpit zum Chat.
+  - Nachweis: Die ID einer berechtigten Testinstanz als Argument an das App-Tool übergeben. Festhalten, welche Schnittstelle den Aufruf entgegennimmt, ob die reale Cockpit-Ansicht die Instanz sichtbar auswählt und welches Tool-Ergebnis der Host erhält. [Prüfablauf im Frontend-Umsetzungsplan](../frontend/umsetzungsplan.md#offene-prüfaufgabe-zur-camunda-steuerung)
 
 ## Entwicklungswerkzeuge
 

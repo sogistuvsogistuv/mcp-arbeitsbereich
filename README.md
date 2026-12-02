@@ -81,8 +81,13 @@ Die Regeln zur Serverkonfiguration, Kontextübergabe und Camunda-Einbettung steh
 
    Die Demo verwendet feste Daten. Mit ihr lassen sich Platzierung, Mindestgröße und der Wechsel zwischen Apps erproben.
 
-5. **Erste MCP-App.** Eine einfache MCP-App aus der Sidebar öffnen und im Host laden. Danach denselben Einstieg aus einer Chatnachricht mit einer Demo-App erproben. Die Kommunikation zwischen Host, Chat und Apps von Anfang an mitdenken.
-6. **Camunda Cockpit.** In der Entwicklungsumgebung prüfen, wie Einbettung, Keycloak-Login und Übergabe der Auswahl funktionieren. Anschließend den Chat mit einem geeigneten Log-Server verbinden.
+5. **Erste MCP-App mit Skybridge.** Eine lokale Test-App mit einem lesenden Start-Tool und einer React-Ansicht zur Instanzauswahl erstellen. Die Ansicht zeigt die Beispieldaten aus Schritt 4. Die App aus der Sidebar und per Chatnachricht öffnen. [Skybridge](https://github.com/alpic-ai/skybridge)
+
+   Der Vue-Host lädt die Ansicht in einem isolierten Iframe und bindet sie über `AppBridge` an. Bei der Initialisierung meldet er `hostCapabilities.updateModelContext`. Die Ansicht übergibt die gewählte Instanz-ID mit `ui/update-model-context`, und der Host nimmt sie in den Chat-Kontext der Session auf, in der die Ansicht geöffnet wurde. [Kontextübergabe in Skybridge](https://docs.skybridge.tech/api-reference/use-model-context) · [Frontend-Umsetzungsplan](docs/frontend/umsetzungsplan.md#folgepaket-mit-einer-echten-mcp-app)
+
+   **Zusatztest mit View-Tools nach dem Modellanschluss.** Die geöffnete Ansicht registriert mit `useRegisterViewTool` ein Tool, das eine Instanz-ID entgegennimmt und die Instanz in der Liste auswählt. Der Host fragt die von der Ansicht angebotenen Tools mit `tools/list` ab, bietet dem Agenten die Tools der aktiven Session an und leitet den Aufruf mit `tools/call` an die passende geöffnete Ansicht weiter. [App-Provided Tools im MCP-Apps-Entwurf](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/draft/apps.mdx#app-provided-tools) · [Skybridge-View-Tools](https://github.com/alpic-ai/skybridge/blob/v2.1.2/docs/api-reference/use-register-view-tool.mdx)
+
+6. **Camunda Cockpit.** In der Entwicklungsumgebung prüfen, wie Einbettung, Keycloak-Login und Übergabe der Auswahl funktionieren. Die Steuerung der vorhandenen Cockpit-Ansicht über App-Tools ist als `F13` offen. Anschließend den Chat mit einem geeigneten Log-Server verbinden. [Prüfaufgabe zur Camunda-Steuerung](docs/frontend/umsetzungsplan.md#offene-prüfaufgabe-zur-camunda-steuerung)
 
 Die App zum Starten von Prozessen und der Creator bauen auf diesem Ablauf auf. Ihr Umfang wird mit den offenen Fragen präzisiert.
 
@@ -108,7 +113,8 @@ Die Trennung zwischen Layout und App-Renderer erlaubt, dieselbe Arbeitsfläche e
 | Vitest | Die beiden Split-Reihenfolgen, die Mindestbreite und Mindesthöhe sowie den Wechsel zu Tabs prüfen. Zwei Sessions anlegen und prüfen, dass Änderungen nur die jeweilige Session betreffen. |
 | Vue Test Utils | Komponenteninteraktionen wie „Session umbenennen“, Platzierung über „Ziel …“ und die Anzeige des Chat-Kontexts prüfen. |
 | Manuelle Browserabnahme | Den Demo-Ablauf in Chrome und Edge bei 1440 × 900, 1024 × 768 und 390 × 844 CSS-Pixeln mit Maus und Tastatur prüfen. [Prüfablauf](docs/frontend/umsetzungsplan.md#tests-und-manuelle-browserabnahme) |
-| MCP-Integration | Eine lokale Test-App im iFrame laden und `DEMO-001` auswählen. Prüfen, dass die ID im Chat-Kontext der richtigen Session ankommt. Feste Antworten halten den Test reproduzierbar. |
+| MCP-Integration | In der lokalen Test-App `DEMO-001` auswählen. Die ID erscheint im Chat-Kontext derselben Session und wird in der nächsten Statusantwort verwendet. In einer zweiten Session den getrennten Kontext prüfen. Feste Antworten halten den Test reproduzierbar. |
+| View-Tools nach Modellanschluss | Im Chat "Wähle DEMO-001 in der Prozessansicht aus" eingeben. Die geöffnete Ansicht markiert die Instanz. Beim Schließen der Ansicht entfernt der Host ihr Tool aus dem Angebot des Agenten. |
 | Camunda-Entwicklungsumgebung | Die tatsächliche Einbettung, die Anmeldung mit Keycloak und die Übergabe der Auswahl separat verifizieren. |
 
 ## Quellen aus der bisherigen Recherche
